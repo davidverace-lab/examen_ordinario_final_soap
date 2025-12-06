@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Académico - Universidad Veracruzana</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Universidad Veracruzana</h1>
+                    <p>Sistema de Gestión Académica</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- SECCIÓN: GESTIÓN DE ALUMNOS (SOAP) -->
+            <div class="section">
+                <h2 class="section-title">
+                    Gestión de Alumnos (SOAP)
+                </h2>
+                <p class="section-subtitle">Registrar, consultar, editar y eliminar alumnos</p>
+                        <form id="form-alumno-soap">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="id_alumno_soap">Matrícula (ID) del Alumno</label>
+                                    <input type="number" id="id_alumno_soap" 
+                                           class="form-control">
+                                    <small class="form-text">Requerido para consultar, editar o eliminar</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre_alumno_soap">Nombre *</label>
+                                    <input type="text" id="nombre_alumno_soap" 
+                                           class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apellido_alumno_soap">Apellido *</label>
+                                    <input type="text" id="apellido_alumno_soap" 
+                                           class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email_alumno_soap">Email *</label>
+                                    <input type="email" id="email_alumno_soap" 
+                                           class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha_nacimiento_soap">Fecha de Nacimiento *</label>
+                                    <input type="date" id="fecha_nacimiento_soap" 
+                                           class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="id_carrera_alumno_soap">ID Carrera</label>
+                                    <input type="number" id="id_carrera_alumno_soap" 
+                                           class="form-control">
+                                    <small class="form-text">Opcional - Dejar vacío si no tiene carrera asignada</small>
+                                </div>
+                            </div>
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-primary" onclick="registrarAlumnoSOAP()">
+                                    Registrar Alumno
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="consultarAlumnoSOAP()">
+                                    Consultar por Matrícula
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="editarAlumnoSOAP()">
+                                    Editar Alumno
+                                </button>
+                                <button type="button" class="btn btn-danger" onclick="eliminarAlumnoSOAP()">
+                                    Eliminar Alumno
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Loading Indicator -->
+                        <div id="loading-alumnos" class="loading-indicator" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Procesando solicitud SOAP...</p>
+                        </div>
+
+                        <!-- Mensajes de resultado -->
+                        <div id="mensaje-alumnos" class="message" style="display: none;"></div>
+
+                        <!-- Resultado de Consulta -->
+                        <div id="resultado-alumnos" class="result-container">
+                            <p class="text-muted">Los datos del alumno consultado aparecerán aquí</p>
+                        </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: GESTIÓN DE CARRERAS (REST) -->
+            <div class="section">
+                <h2 class="section-title">
+                    Gestión de Carreras (REST)
+                </h2>
+                <p class="section-subtitle">Administrar carreras académicas</p>
+                        <form id="form-carrera">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="id_carrera">ID Carrera</label>
+                                    <input type="number" id="id_carrera" 
+                                           class="form-control">
+                                    <small class="form-text">Requerido solo para consultar o eliminar por ID</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre_carrera">Nombre de Carrera *</label>
+                                    <input type="text" id="nombre_carrera" 
+                                           class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fecha_inicio_carrera">Fecha de Inicio</label>
+                                    <input type="date" id="fecha_inicio_carrera" 
+                                           class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label style="visibility: hidden;">Espacio</label>
+                                    <input type="text" class="form-control" style="visibility: hidden;" disabled>
+                                    <small class="form-text" style="visibility: hidden;">Espacio</small>
+                                </div>
+                            </div>
+
+                            <div class="button-group">
+                                <button type="button" class="btn btn-primary" onclick="registrarCarrera()">
+                                    Registrar Carrera
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="consultarCarrera()">
+                                    Consultar por ID
+                                </button>
+                                <button type="button" class="btn btn-danger" onclick="eliminarCarreraPorId()">
+                                    Eliminar por ID
+                                </button>
+                                <button type="button" class="btn btn-danger-outline" onclick="eliminarCarreraPorNombre()">
+                                    Eliminar por Nombre
+                                </button>
+                                <button type="button" class="btn btn-danger-outline" onclick="eliminarCarreraPorFecha()">
+                                    Eliminar por Fecha
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Loading Indicator -->
+                        <div id="loading-carreras" class="loading-indicator" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Procesando solicitud REST...</p>
+                        </div>
+
+                        <!-- Mensajes de resultado -->
+                        <div id="mensaje-carreras" class="message" style="display: none;"></div>
+
+                        <!-- Resultado de Consulta -->
+                        <div id="resultado-carrera" class="result-container">
+                            <p class="text-muted">Los datos de la carrera consultada aparecerán aquí</p>
+                        </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/alumnos-soap.js"></script>
+    <script src="js/carreras.js"></script>
+</body>
+</html>
